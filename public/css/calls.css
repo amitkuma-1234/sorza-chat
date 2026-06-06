@@ -1,0 +1,94 @@
+/* Call History List */
+.call-list-item {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-5); cursor: pointer;
+  border-bottom: 1px solid var(--border-primary);
+  transition: background var(--transition-fast);
+}
+.call-list-item:hover { background: var(--bg-hover); }
+.call-item-icon { width: 48px; height: 48px; position: relative; }
+.call-item-info { flex: 1; min-width: 0; }
+.call-item-name { font-size: var(--font-base); font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+.call-item-meta { display: flex; align-items: center; gap: 4px; font-size: var(--font-xs); color: var(--text-tertiary); }
+.call-type-icon { font-size: 14px; }
+.call-type-icon.missed { color: var(--danger); }
+.call-type-icon.incoming { color: var(--primary); }
+.call-type-icon.outgoing { color: var(--text-tertiary); }
+.call-action-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: var(--bg-tertiary); color: var(--primary); font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-fast);
+}
+.call-action-btn:hover { background: var(--primary-subtle); color: var(--primary-dark); }
+
+/* Fullscreen Call UI */
+.call-ui {
+  position: fixed; inset: 0; background: #000; z-index: var(--z-call);
+  display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+  transition: opacity var(--transition-base); color: #fff;
+}
+.call-ui.active { opacity: 1; pointer-events: all; }
+
+.call-header {
+  position: absolute; top: 0; left: 0; width: 100%; padding: var(--space-6);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+  background: linear-gradient(rgba(0,0,0,0.8), transparent); text-align: center;
+}
+.call-status-text { font-size: var(--font-sm); opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; }
+.call-target-name { font-size: var(--font-2xl); font-weight: 300; }
+.call-timer { font-size: var(--font-lg); font-family: monospace; }
+
+.call-video-container {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #111;
+}
+.call-avatar-large {
+  width: 150px; height: 150px; border-radius: 50%; box-shadow: 0 0 50px rgba(255,255,255,0.1);
+  animation: pulse 2s infinite; display: flex; align-items: center; justify-content: center;
+  background: var(--bg-surface); overflow: hidden;
+}
+.call-avatar-large img { width: 100%; height: 100%; object-fit: cover; }
+.call-avatar-large .avatar-initials { font-size: 4rem; color: var(--text-primary); }
+
+.remote-video { width: 100%; height: 100%; object-fit: cover; }
+.local-video {
+  position: absolute; bottom: 120px; right: var(--space-6); width: 120px; height: 160px;
+  background: #000; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-lg); border: 2px solid rgba(255,255,255,0.2); z-index: 10;
+  transition: transform var(--transition-base);
+}
+.local-video video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.local-video:hover { transform: scale(1.05); }
+
+.call-controls {
+  position: absolute; bottom: 0; left: 0; width: 100%; padding: var(--space-6) var(--space-4);
+  z-index: 10; display: flex; justify-content: center; gap: var(--space-5);
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+.call-control-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.2); color: #fff; font-size: 24px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px); transition: all var(--transition-fast);
+}
+.call-control-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+.call-control-btn.active { background: rgba(255,255,255,0.8); color: #000; }
+.call-control-btn.end-call { background: var(--danger); }
+.call-control-btn.end-call:hover { background: #dc2626; }
+.call-control-btn.accept-call { background: var(--success); animation: ringPulse 2s infinite; }
+.call-control-btn.accept-call:hover { background: #16a34a; }
+
+/* Incoming Call Modal Overlay */
+.incoming-call-overlay {
+  position: fixed; top: var(--space-6); right: var(--space-6);
+  background: var(--bg-surface); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg); padding: var(--space-5);
+  box-shadow: var(--shadow-xl); z-index: var(--z-call);
+  display: flex; flex-direction: column; gap: var(--space-4);
+  min-width: 300px; animation: slideInRight 0.3s ease;
+}
+.incoming-call-info { display: flex; align-items: center; gap: var(--space-3); }
+.incoming-call-name { font-weight: 600; font-size: var(--font-lg); }
+.incoming-call-type { font-size: var(--font-sm); color: var(--text-tertiary); }
+.incoming-call-actions { display: flex; justify-content: center; gap: var(--space-6); margin-top: var(--space-2); }

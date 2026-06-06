@@ -1,0 +1,63 @@
+@media (max-width: 1024px) {
+  .detail-panel { position: absolute; right: 0; top: 0; bottom: 0; z-index: var(--z-sticky); box-shadow: var(--shadow-xl); transform: translateX(100%); transition: transform var(--transition-base); }
+  .detail-panel.active { transform: translateX(0); }
+  .message-wrapper { max-width: 85%; }
+}
+
+@media (max-width: 768px) {
+  .app-layout { flex-direction: column-reverse; }
+  
+  .nav-rail { width: 100%; height: 60px; flex-direction: row; padding: 0 var(--space-2); border-right: none; border-top: 1px solid var(--border-primary); z-index: var(--z-sticky); justify-content: space-around; }
+  .nav-rail-logo { display: none; }
+  .nav-spacer { display: none; }
+  .nav-item { width: 44px; height: 44px; }
+  .nav-item.active::before { width: 24px; height: 4px; left: 50%; top: -2px; transform: translateX(-50%); border-radius: 0 0 4px 4px; }
+
+  .sidebar-panel { position: absolute; inset: 0 0 60px 0; width: 100%; z-index: 10; transition: transform var(--transition-base); }
+  .main-content { position: absolute; inset: 0 0 60px 0; width: 100%; z-index: 20; transform: translateX(100%); transition: transform var(--transition-base); }
+  
+  .app-layout.view-main .sidebar-panel { transform: translateX(-30%); opacity: 0.5; }
+  .app-layout.view-main .main-content { transform: translateX(0); }
+
+  .chat-header { padding: var(--space-2) var(--space-3); min-height: 56px; }
+  .chat-header-back { display: block !important; margin-right: var(--space-2); }
+  
+  .compose-bar { padding: var(--space-2) var(--space-3); }
+  .message-wrapper { max-width: 90%; }
+  
+  .settings-container { flex-direction: column; }
+  .settings-nav { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-primary); }
+  .settings-nav-list { flex-direction: row; overflow-x: auto; padding: var(--space-2); }
+  .settings-nav-item { white-space: nowrap; padding: 8px 12px; }
+  .settings-content { padding: var(--space-4); }
+  
+  .status-creator-preview { height: 300px; }
+  
+  .modal { width: 95%; padding: var(--space-4); }
+  .toast { min-width: auto; width: calc(100% - var(--space-8)); left: var(--space-4) !important; right: var(--space-4) !important; bottom: 80px !important; }
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: var(--space-6); width: 95%; border-radius: var(--radius-lg); }
+  .auth-title h2 { font-size: var(--font-xl); }
+  
+  .message-bubble { padding: 6px 10px; font-size: var(--font-sm); }
+  .message-media-doc { padding: var(--space-2); }
+  
+  .call-avatar-large { width: 100px; height: 100px; }
+  .call-controls { gap: var(--space-3); padding: var(--space-4); }
+  .call-control-btn { width: 48px; height: 48px; font-size: 20px; }
+  .local-video { width: 90px; height: 120px; bottom: 90px; right: var(--space-4); }
+  
+  .emoji-picker { width: 100%; position: fixed; bottom: 60px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+}
+
+/* Utilities for JS to toggle mobile views */
+.mobile-back-btn {
+  display: none; width: 40px; height: 40px; border-radius: 50%;
+  border: none; background: transparent; color: var(--text-primary);
+  font-size: 20px; cursor: pointer; align-items: center; justify-content: center;
+}
+@media (max-width: 768px) {
+  .mobile-back-btn { display: flex; }
+}
